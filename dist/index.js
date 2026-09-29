@@ -1,5 +1,36 @@
-"use strict";var q=function(i,r){return function(){try{return r||i((r={exports:{}}).exports,r),r.exports}catch(e){throw (r=0, e)}};};var n=q(function(m,v){
-var d=require('@stdlib/ndarray-base-numel-dimension/dist'),a=require('@stdlib/ndarray-base-stride/dist'),t=require('@stdlib/ndarray-base-offset/dist'),u=require('@stdlib/ndarray-base-data-buffer/dist'),c=require('@stdlib/ndarray-base-ndarraylike2scalar/dist'),g=require('@stdlib/blas-ext-base-gright-pad-circular/dist').ndarray;function l(i){var r=i[0],e=i[1],s=c(i[2]);return g(d(r,0),s,u(r),a(r,0),t(r),u(e),a(e,0),t(e)),e}v.exports=l
-});var o=n();module.exports=o;
 /** @license Apache-2.0 */
-//# sourceMappingURL=index.js.map
+
+'use strict';
+
+/**
+* Append elements to a one-dimensional input ndarray by circularly repeating existing elements and write the results to a one-dimensional output ndarray.
+*
+* @module @stdlib/blas-ext-base-ndarray-gright-pad-circular
+*
+* @example
+* var vector = require( '@stdlib/ndarray-vector-ctor' );
+* var scalar2ndarray = require( '@stdlib/ndarray-from-scalar' );
+* var grightPadCircular = require( '@stdlib/blas-ext-base-ndarray-gright-pad-circular' );
+*
+* var x = vector( [ 1.0, 2.0, 3.0, 4.0 ], 'generic' );
+* var y = vector( [ 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 ], 'generic' );
+*
+* var k = scalar2ndarray( 6, {
+*     'dtype': 'generic'
+* });
+*
+* var z = grightPadCircular( [ x, y, k ] );
+* // returns <ndarray>[ 1.0, 2.0, 3.0, 4.0, 1.0, 2.0, 3.0, 4.0, 1.0, 2.0 ]
+*
+* var bool = ( z === y );
+* // returns true
+*/
+
+// MODULES //
+
+var main = require( './main.js' );
+
+
+// EXPORTS //
+
+module.exports = main;
